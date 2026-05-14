@@ -1,0 +1,15 @@
+Package: CDM
+Type: Package
+Title: Contaminated Dirichlet-multinomial distribution
+Version: 0.1.0
+Authors@R: c( person("Ockert", "van Heerden", email = "u20439530@tuks.co.za", role = c("aut", "cre")),
+  person("Andriette", "Bekker", role = "aut"),
+  person("Seite", "Makgai", role = "aut"),
+  person("Arno", "Otto", role = "aut"))
+Description: The package calculates the maximum likelihood estimates for the Dirichlet-multinomial distribution and also the contaminated Dirichlet-multinomial distribution.
+License: GPL (>= 3)
+Encoding: UTF-8
+LazyData: true
+Imports: 
+    MGLM
+Config/roxygen2/version: 8.0.0
