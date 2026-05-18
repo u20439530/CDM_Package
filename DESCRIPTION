@@ -13,3 +13,5 @@ LazyData: true
 Imports: 
     MGLM
 Config/roxygen2/version: 8.0.0
+Depends: 
+    R (>= 3.5)

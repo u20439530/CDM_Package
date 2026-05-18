@@ -252,11 +252,114 @@ CDM.fit=function(Y){
                 LL=LL.CDM(mle),
                 AIC=AIC,
                 BIC=BIC,
-                Bayesian_Prob_Matrix=bmat)
+                Probability.Posterior=bmat)
 
   return(out.list)
 
 }
+
+#' Title
+#'
+#' @param y Vector of count data.
+#' @param pi Vector of real numbers that are positive and sum to less than 1.
+#' (Proportional mean of the DM distribution)
+#' @param sigma Positive real number. (Dispersion parameter of the DM distribution)
+#'
+#' @returns The probability of the observation, y, occurring given the parameter values of pi and sigma.
+#' @export
+#'
+#' @examples y=c(10, 10, 10)
+#' DM.PMF(y,pi=c(0.33,0.33),sigma=0.05)
+DM.PMF=function(y,pi,sigma){
+
+  pi=append(pi,1-sum(pi))
+
+  a=pi/sigma
+
+  log.PMF=MGLM::ddirmn(Y=y,alpha=a)
+  PMF=exp(log.PMF)
+
+  return(PMF)
+
+}
+
+#' Title
+#'
+#' @param y Vector of count data.
+#' @param pi Vector of real numbers that are positive and sum to less than one.
+#' (Proportional mean of the DM distribution)
+#' @param sigma Positive real number. (Dispersion parameter of the DM distribution)
+#' @param eta Positive real number greater than 1.
+#' @param delta Real number between 0 and 1. In simple terms, the proportion of observations being an outlier.
+#'
+#' @returns PMF.value - The probability of the observation, y, occurring given the parameter values of pi ,sigma, eta, and delta.
+#'
+#' prob.outlier - probability of an observation being an outlier given the parameter values.
+#' @export
+#'
+#' @examples y=c(10, 10, 10)
+#' CDM.PMF(y,pi=c(0.33,0.33),sigma=0.05,eta=2,delta=0.1)
+CDM.PMF=function(y,pi,sigma,eta,delta){
+
+  pi=append(pi,1-sum(pi))
+
+  a.reference=pi/sigma
+  a.contaminated=pi/(sigma*eta)
+
+  log.PMF.reference=MGLM::ddirmn(Y=y,alpha=a.reference)
+  log.PMF.contaminated=MGLM::ddirmn(Y=y,alpha=a.contaminated)
+
+  PMF.reference=exp(log.PMF.reference)
+  PMF.contaminated=exp(log.PMF.contaminated)
+
+  PMF=delta*PMF.contaminated + (1-delta)*PMF.reference
+
+  prob.outlier=(delta*PMF.contaminated)*PMF
+
+  out.list=list(PMF.value=PMF,
+                probability.outlier=prob.outlier)
+
+  return(out.list)
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
